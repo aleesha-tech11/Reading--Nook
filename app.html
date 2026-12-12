@@ -23,7 +23,8 @@
             <header class="app-top-navbar">
                 <div class="top-brand">🏷️🌿 A digital library</div>
                 <nav class="top-nav-tabs">
-                    <button class="action-butn active" onclick="switchTab('read', this)">📖 Read!</button>
+                    <button class="action-butn active" onclick="switchTab('welcome', this)">🕯️ Welcome</button>
+                    <button class="action-butn" onclick="switchTab('read', this)">📖 Read!</button>
                     <button class="action-butn" onclick="switchTab('shelf', this)">📚 The shelf</button>
                     <button class="action-butn" onclick="switchTab('reviews', this)">📝 The reviews</button>
                 </nav>
@@ -34,7 +35,29 @@
                     <h1 id="greeting-text">Good evening Reader!</h1>
                     <p>We live a thousand lives by just reading.. 📖🌌</p>
                 </div>
-                <div id="read-tab" class="reading-tab active">
+                <section class="soundtrack-bar" aria-label="Reading Soundtrack">
+                    <div class="soundtrack-controls">
+                        <label for="soundtrack-url" class="soundtrack-label">🎧 Spotify Soundtrack</label>
+                        <input
+                            type="text"
+                            id="soundtrack-url"
+                            class="soundtrack-input"
+                            placeholder="Paste a Spotify song, album, or playlist link...">
+                        <button type="button" class="action-butn" onclick="loadSoundtrack()">Play Vibe</button>
+                        <button type="button" class="logout-btn" onclick="clearSoundtrack()">Clear</button>
+                    </div>
+                    <p id="soundtrack-status" class="soundtrack-status"></p>
+                    <div id="soundtrack-player" class="soundtrack-player" style="display: none;"></div>
+                </section>
+                <div id="welcome-tab" class="reading-tab active">
+                    <div class="welcome-card-thing">
+                        <span class="the-nook-badge">Your digital reading space just a click away</span>
+                        <h2>Relax sit back bread and enjoy 🍄🌿</h2>
+                        <p>As said by Francis Bacon: “Some books are to be tasted, others to be swallowed, and some few to be chewed and digested; that is, some books are to be read only in parts; others to be read, but not curiously; and some few are to be read wholly, and with diligence and attention.”</p>
+                        <button class="btn-hero" onclick="openReadTabAndUpload()">📖 Open a Book (PDF)</button>
+                    </div>
+                </div>
+                <div id="read-tab" class="reading-tab" style="display: none;">
                     <div class="the-uploading-area" id="upload-box" onclick="document.getElementById('pdf-input').click()">
                         <h3>📂 Upload the pdf you wanna read!</h3>
                         <p>Click here to select a pdf from your device</p>
@@ -49,6 +72,21 @@
                                 <button class="logout-btn" onclick="resetUpload()">Upload Different PDF</button>
                             </div>
                         </div>
+                        <div class="highlight-capture-box">
+                            <div class="highlight-top-row">
+                                <span class="highlight-heading">✨ Save the words you read twice</span>
+                                <div class="highlight-colors" role="radiogroup" aria-label="Highlight color">
+                                    <button type="button" class="color-swatch active" data-color="sage" style="background-color: #d8ecd0;" title="Sage — Cozy / Wise" onclick="selectHighlightColor('sage', this)"></button>
+                                    <button type="button" class="color-swatch" data-color="gold" style="background-color: #f9eac2;" title="Gold — Memorable" onclick="selectHighlightColor('gold', this)"></button>
+                                    <button type="button" class="color-swatch" data-color="plum" style="background-color: #ead7ea;" title="Plum — Emotional" onclick="selectHighlightColor('plum', this)"></button>
+                                </div>
+                            </div>
+                            <textarea id="highlight-quote-input" rows="2" placeholder="Paste or type a quote from your book..."></textarea>
+                            <div class="highlight-bottom-row">
+                                <input type="text" id="highlight-note-input" placeholder="Optional quick thought or page #...">
+                                <button type="button" class="action-butn" onclick="saveHighlightToReviews()">Save Highlight 🌿</button>
+                            </div>
+                        </div>
                         <iframe id="pdf-viewer" width="100%" height="580px" style="border: 1px solid var(--border-subtle); border-radius: 10px; margin-top: 1rem;"></iframe>
                     </div>
                 </div>
@@ -58,15 +96,24 @@
                     </div>
                 </div>
                 <div id="reviews-tab" class="reading-tab" style="display: none;">
-                    <div class="reviews-placeholder">
+                    <div class="reviews-header">
                         <h3>📝 Your Book Reviews & Favorite Quotes</h3>
-                        <p>Finish a chapter and jot down what made your heart feel warm here 🌿</p>
+                        <p>Your color-coded highlights and reading notes live here 🌿</p>
                     </div>
+                    <div class="review-filter-bar" role="group" aria-label="Filter highlights">
+                        <button type="button" class="filter-pill active" data-filter="all" onclick="setReviewColorFilter('all', this)">All</button>
+                        <button type="button" class="filter-pill" data-filter="sage" onclick="setReviewColorFilter('sage', this)"> Sage</button>
+                        <button type="button" class="filter-pill" data-filter="gold" onclick="setReviewColorFilter('gold', this)"> Gold</button>
+                        <button type="button" class="filter-pill" data-filter="plum" onclick="setReviewColorFilter('plum', this)"> Plum</button>
+                        <select id="review-book-filter" class="book-filter-select" aria-label="Filter highlights by book" onchange="setReviewBookFilter(this.value)">
+                            <option value="all">📚 All Books</option>
+                        </select>
+                    </div>
+                    <div id="saved-reviews-list" class="reviews-grid"></div>
                 </div>
             </main>
         </div>
     </div>
-
     <script src="reading.js"></script>
 </body>
 </html>
