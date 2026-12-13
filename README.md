@@ -1,4 +1,4 @@
-# *A Digital Library*
+# *Reading Nook*
 Hi this is a website which can basically be used as a pdf reader like a library but you should have a pdf so you can upload it. There are a whole
 bunch of features to try so you dont get tired. You upload your pdf from your device and the most exciting part *read*. And not just
 that you can highlight qoutes, add stickers, write reviews and even play a song while reading it.
