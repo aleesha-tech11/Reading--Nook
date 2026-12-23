@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A digital library🏷️🌿</title>
+    <title>Reading Nook 🌿</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,400..600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@
     <div id="logging-in-stuff">
         <div class="the-login-box">
             <h2>Ready to read 🍄🌿</h2>
-            <p>🤔 Hmm soo you wanna read.....<br>Sure 😊 but first just tell us what to call you<br>so your shelf remembers you!</p>
+            <p>Hmm soo you wanna read.....<br>Sure  but first just tell us what to call you<br>so your shelf remembers you!</p>
             <input type="text" id="codename" placeholder="Psst write it here..." autocomplete="off">
             <button onclick="registerReader()">Enter your zone ✨</button>
         </div>
@@ -21,19 +21,19 @@
     <div id="main-app-wrapper" style="display: none;">
         <div class="app-window">
             <header class="app-top-navbar">
-                <div class="top-brand">🏷️🌿 A digital library</div>
+                <div class="top-brand">Reading Nook 🌿</div>
                 <nav class="top-nav-tabs">
                     <button class="action-butn active" onclick="switchTab('welcome', this)">🕯️ Welcome</button>
-                    <button class="action-butn" onclick="switchTab('read', this)">📖 Read!</button>
-                    <button class="action-butn" onclick="switchTab('shelf', this)">📚 The shelf</button>
-                    <button class="action-butn" onclick="switchTab('reviews', this)">📝 The reviews</button>
+                    <button class="action-butn" onclick="switchTab('read', this)">Read!</button>
+                    <button class="action-butn" onclick="switchTab('shelf', this)">The shelf</button>
+                    <button class="action-butn" onclick="switchTab('reviews', this)">The reviews</button>
                 </nav>
                 <button class="logout-btn" onclick="switchReader()">🔄 Switch Reader</button>
             </header>
             <main class="app-main-panel">
                 <div class="the-like-top-bar">
                     <h1 id="greeting-text">Good evening Reader!</h1>
-                    <p>We live a thousand lives by just reading.. 📖🌌</p>
+                    <p>We live a thousand lives by just reading.. </p>
                 </div>
                 <section class="soundtrack-bar" aria-label="Reading Soundtrack">
                     <div class="soundtrack-controls">
@@ -51,10 +51,10 @@
                 </section>
                 <div id="welcome-tab" class="reading-tab active">
                     <div class="welcome-card-thing">
-                        <span class="the-nook-badge">Your digital reading space just a click away</span>
-                        <h2>Relax sit back bread and enjoy 🍄🌿</h2>
+                        <span class="the-nook-badge">Your reading space just a click away</span>
+                        <h2>Relax sit back breathe and enjoy 🍄🌿</h2>
                         <p>As said by Francis Bacon: “Some books are to be tasted, others to be swallowed, and some few to be chewed and digested; that is, some books are to be read only in parts; others to be read, but not curiously; and some few are to be read wholly, and with diligence and attention.”</p>
-                        <button class="btn-hero" onclick="openReadTabAndUpload()">📖 Open a Book (PDF)</button>
+                        <button class="btn-hero" onclick="openReadTabAndUpload()">📖 Open a book (PDF)</button>
                     </div>
                 </div>
                 <div id="read-tab" class="reading-tab" style="display: none;">
@@ -81,7 +81,7 @@
                                     <button type="button" class="color-swatch" data-color="plum" style="background-color: #ead7ea;" title="Plum — Emotional" onclick="selectHighlightColor('plum', this)"></button>
                                 </div>
                             </div>
-                            <textarea id="highlight-quote-input" rows="2" placeholder="Paste or type a quote from your book..."></textarea>
+                            <textarea id="highlight-quote-input" rows="2" placeholder="Paste  a quote from your book..."></textarea>
                             <div class="highlight-bottom-row">
                                 <input type="text" id="highlight-note-input" placeholder="Optional quick thought or page #...">
                                 <button type="button" class="action-butn" onclick="saveHighlightToReviews()">Save Highlight 🌿</button>
@@ -92,21 +92,33 @@
                 </div>
                 <div id="shelf-tab" class="reading-tab" style="display: none;">
                     <div class="shelf" id="book-keeper">
-                        <div class="the-base">The books you read live here 🏷️!</div>
+                        <div class="the-base">The books you read live here !</div>
                     </div>
                 </div>
                 <div id="reviews-tab" class="reading-tab" style="display: none;">
                     <div class="reviews-header">
-                        <h3>📝 Your Book Reviews & Favorite Quotes</h3>
-                        <p>Your color-coded highlights and reading notes live here 🌿</p>
+                        <h3> Your rated Books &amp; Favorite Quotes</h3>
+                    </div>
+                    <div class="write-review-box">
+                        <div class="review-form-top">
+                            <input type="text" id="review-book-title-input" placeholder="Book name here..." class="review-title-field">
+                            <select id="review-rating-select" class="review-rating-field" aria-label="Star rating">
+                                <option value="⭐⭐⭐⭐⭐">⭐⭐⭐⭐⭐</option>
+                                <option value="⭐⭐⭐⭐">⭐⭐⭐⭐</option>
+                                <option value="⭐⭐⭐">⭐⭐⭐</option>
+                                <option value="⭐⭐">⭐⭐</option>
+                                <option value="⭐">⭐</option>
+                            </select>
+                            <button type="button" class="action-butn" onclick="saveBookRating()">Save Rating ⭐</button>
+                        </div>
                     </div>
                     <div class="review-filter-bar" role="group" aria-label="Filter highlights">
                         <button type="button" class="filter-pill active" data-filter="all" onclick="setReviewColorFilter('all', this)">All</button>
-                        <button type="button" class="filter-pill" data-filter="sage" onclick="setReviewColorFilter('sage', this)"> Sage</button>
-                        <button type="button" class="filter-pill" data-filter="gold" onclick="setReviewColorFilter('gold', this)"> Gold</button>
-                        <button type="button" class="filter-pill" data-filter="plum" onclick="setReviewColorFilter('plum', this)"> Plum</button>
+                        <button type="button" class="filter-pill" data-filter="sage" onclick="setReviewColorFilter('sage', this)">Sage</button>
+                        <button type="button" class="filter-pill" data-filter="gold" onclick="setReviewColorFilter('gold', this)">Gold</button>
+                        <button type="button" class="filter-pill" data-filter="plum" onclick="setReviewColorFilter('plum', this)">Plum</button>
                         <select id="review-book-filter" class="book-filter-select" aria-label="Filter highlights by book" onchange="setReviewBookFilter(this.value)">
-                            <option value="all">📚 All Books</option>
+                            <option value="all"> All Books</option>
                         </select>
                     </div>
                     <div id="saved-reviews-list" class="reviews-grid"></div>
