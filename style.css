@@ -421,7 +421,7 @@ body {
         padding: 1.5rem;
     }
 }
-.welcome-nook-card {
+.welcome-card-thing {
     background: linear-gradient(135deg, #ffffff 0%, #f6f1e7 100%);
     border: 1px solid var(--border-subtle);
     border-radius: 18px;
@@ -431,7 +431,7 @@ body {
     margin: 1.5rem auto;
     box-shadow: 0 12px 30px rgba(95, 116, 97, 0.08);
 }
-.nook-badge {
+.the-nook-badge {
     display: inline-block;
     background-color: rgba(95, 116, 97, 0.12);
     color: var(--accent-sage);
@@ -441,13 +441,13 @@ body {
     border-radius: 999px;
     margin-bottom: 1rem;
 }
-.welcome-nook-card h2 {
+.welcome-card-thing h2 {
     font-family: 'Playfair Display', serif;
     font-size: 1.85rem;
     color: var(--text-main);
     margin-bottom: 0.75rem;
 }
-.welcome-nook-card p {
+.welcome-card-thing p {
     color: #5a5753;
     font-size: 0.98rem;
     max-width: 480px;
@@ -530,7 +530,6 @@ body {
     border-color: #3a3734;
     transform: scale(1.15);
 }
-
 #highlight-quote-input {
     width: 100%;
     padding: 0.55rem 0.75rem;
@@ -607,7 +606,6 @@ body {
 .review-quote-card.highlight-sage { background-color: #eaf5e6; }
 .review-quote-card.highlight-gold { background-color: #fcf3d9; }
 .review-quote-card.highlight-plum { background-color: #f4e8f4; }
-
 .quote-book-title {
     font-size: 0.85rem;
     font-weight: 600;
@@ -633,4 +631,49 @@ body {
     padding: 0.25rem 0.6rem;
     font-size: 0.78rem;
     cursor: pointer;
+}
+.write-review-box {
+    background: #fffaf0;
+    border: 1px solid #dfd4c3;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+    margin-top: 0.85rem;
+}
+.review-form-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+}
+.review-title-field {
+    flex: 1 1 220px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d5c9b6;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #3a3734;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+}
+.review-title-field:focus,
+.review-rating-field:focus {
+    outline: none;
+    border-color: #6b8462;
+    box-shadow: 0 0 0 3px rgba(107, 132, 98, 0.15);
+}
+.review-rating-field {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #d5c9b6;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #3a3734;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.review-quote-card:not([class*="highlight-"]) {
+    background-color: #fffaf0;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #3a3734;
 }
