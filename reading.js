@@ -12,6 +12,9 @@ function getShelfStorageKey(readerName) {
 function getReviewsStorageKey(readerName) {
     return `nookReviews_${readerName.toLowerCase()}`;
 }
+function getRatingsStorageKey(readerName) {
+    return `nookRatings_${readerName.toLowerCase()}`;
+}
 function renderShelfForReader(readerName) {
     const shelf = document.getElementById('book-keeper');
     if (!shelf) return;
@@ -46,10 +49,14 @@ function setReviewBookFilter(bookTitle) {
     const readerKeyName = currentReaderName || localStorage.getItem('nookLastReader') || 'guest';
     renderReviewsForReader(readerKeyName);
 }
-function populateReviewBookFilter(savedQuotes) {
+function populateReviewBookFilter(savedQuotes, savedRatings) {
     const select = document.getElementById('review-book-filter');
     if (!select) return;
-    const uniqueBooks = [...new Set(savedQuotes.map(item => item.book).filter(Boolean))];
+    const bookNames = [
+        ...savedQuotes.map(item => item.book),
+        ...savedRatings.map(entry => entry.book)
+    ].filter(Boolean);
+    const uniqueBooks = [...new Set(bookNames)];
     if (activeReviewBookFilter !== 'all' && !uniqueBooks.includes(activeReviewBookFilter)) {
         activeReviewBookFilter = 'all';
     }
@@ -62,19 +69,54 @@ function populateReviewBookFilter(savedQuotes) {
     });
     select.value = activeReviewBookFilter;
 }
+function saveBookRating() {
+    const titleInput = document.getElementById('review-book-title-input');
+    const ratingSelect = document.getElementById('review-rating-select');
+
+    const book = titleInput.value.trim() || currentBookName;
+    if (!book) {
+        alert("Type a book title or open a PDF first ⭐");
+        return;
+    }
+    const reader = currentReaderName || localStorage.getItem('nookLastReader') || 'guest';
+    const key = getRatingsStorageKey(reader);
+    const ratings = JSON.parse(localStorage.getItem(key) || '[]');
+
+    ratings.push({
+        book: book,
+        stars: ratingSelect.value
+    });
+    localStorage.setItem(key, JSON.stringify(ratings));
+    titleInput.value = '';
+    renderReviewsForReader(reader);
+}
+function showBookRatings(reader) {
+    const list = document.getElementById('saved-reviews-list');
+    if (!list) return;
+
+    const ratings = JSON.parse(localStorage.getItem(getRatingsStorageKey(reader)) || '[]');
+    const visibleRatings = ratings.filter(entry =>
+        activeReviewBookFilter === 'all' || entry.book === activeReviewBookFilter
+    );
+
+    visibleRatings.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'review-quote-card';
+        card.innerText = `📖 ${item.book} — ${item.stars}`;
+        list.appendChild(card);
+    });
+}
 function renderReviewsForReader(readerName) {
     const list = document.getElementById('saved-reviews-list');
     if (!list) return;
     list.innerHTML = '';
+
     const savedQuotes = JSON.parse(localStorage.getItem(getReviewsStorageKey(readerName)) || '[]');
-    populateReviewBookFilter(savedQuotes);
-    if (savedQuotes.length === 0) {
-        const emptyMsg = document.createElement('p');
-        emptyMsg.className = 'reviews-empty';
-        emptyMsg.innerText = 'No highlights saved yet — copy a favorite line while reading to keep it here 🌿';
-        list.appendChild(emptyMsg);
-        return;
-    }
+    const savedRatings = JSON.parse(localStorage.getItem(getRatingsStorageKey(readerName)) || '[]');
+    populateReviewBookFilter(savedQuotes, savedRatings);
+
+    showBookRatings(readerName);
+
     const filteredEntries = savedQuotes
         .map((item, originalIndex) => ({ item, originalIndex }))
         .filter(({ item }) => {
@@ -83,13 +125,17 @@ function renderReviewsForReader(readerName) {
             return matchesColor && matchesBook;
         })
         .reverse();
-    if (filteredEntries.length === 0) {
-        const noMatchMsg = document.createElement('p');
-        noMatchMsg.className = 'reviews-empty';
-        noMatchMsg.innerText = 'No highlights match those filters yet ✨';
-        list.appendChild(noMatchMsg);
+
+    if (list.children.length === 0 && filteredEntries.length === 0) {
+        const emptyMsg = document.createElement('p');
+        emptyMsg.className = 'reviews-empty';
+        emptyMsg.innerText = (savedQuotes.length === 0 && savedRatings.length === 0)
+            ? 'No ratings or highlights saved yet — rate a book above or save a quote while reading 🌿'
+            : 'No items match those filters yet ✨';
+        list.appendChild(emptyMsg);
         return;
     }
+
     filteredEntries.forEach(({ item, originalIndex }) => {
         const card = document.createElement('article');
         card.className = `review-quote-card highlight-${item.color}`;
@@ -149,6 +195,7 @@ function switchReader() {
     document.getElementById('logging-in-stuff').style.display = 'flex';
     document.getElementById('codename').value = "";
 }
+
 function switchTab(tabName, clickedBtn) {
     const allTabs = document.querySelectorAll('.reading-tab');
     allTabs.forEach(tab => tab.style.display = 'none');
@@ -157,6 +204,7 @@ function switchTab(tabName, clickedBtn) {
     document.getElementById(`${tabName}-tab`).style.display = 'block';
     clickedBtn.classList.add('active');
 }
+
 function handlePDFUpload(event) {
     const file = event.target.files[0];
     if (file && file.type === "application/pdf") {
@@ -170,6 +218,7 @@ function handlePDFUpload(event) {
         alert("Please upload a valid PDF file! 📄");
     }
 }
+
 function resetUpload() {
     document.getElementById('reader-workspace').style.display = 'none';
     document.getElementById('upload-box').style.display = 'block';
